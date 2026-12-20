@@ -1,3 +1,441 @@
 @use "./base.scss";
+@use "./variables.scss" as *;
 
-// put your custom CSS here!
+// ============================================================================
+// Monosapiens — Editorial Dark High-Contrast Theme (Quartz 4)
+// ============================================================================
+
+:root {
+  --surface: #efeae0;
+  --surface-elevated: #fbf9f4;
+  --border-subtle: rgba(20, 19, 17, 0.1);
+  --border-strong: rgba(140, 90, 43, 0.35);
+}
+
+:root[saved-theme="dark"] {
+  --surface: #13151a;
+  --surface-elevated: #181b22;
+  --border-subtle: rgba(243, 239, 230, 0.08);
+  --border-strong: rgba(212, 166, 90, 0.38);
+}
+
+// ----------------------------------------------------------------------------
+// 1. Three-Column Editorial Layout & Proportions
+// ----------------------------------------------------------------------------
+
+.page {
+  max-width: 1480px;
+
+  & > #quartz-body {
+    @media all and ($desktop) {
+      column-gap: 0;
+    }
+
+    & .sidebar {
+      padding: 2.5rem 1.5rem 2rem 1.5rem;
+    }
+
+    & .sidebar.left {
+      @media all and ($desktop) {
+        border-right: 1px solid var(--border-subtle);
+      }
+    }
+
+    & .sidebar.right {
+      @media all and ($desktop) {
+        border-left: 1px solid var(--border-subtle);
+      }
+    }
+
+    & .center {
+      @media all and ($desktop) {
+        padding: 0 2.75rem;
+      }
+    }
+  }
+}
+
+.page-header {
+  margin-top: 2.5rem;
+
+  @media all and ($mobile) {
+    margin-top: 1.25rem;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 2. Editorial Typography & Content Hierarchy
+// ----------------------------------------------------------------------------
+
+.page-title {
+  font-family: var(--titleFont);
+  font-size: 1.65rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+
+  & a {
+    color: var(--dark);
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--secondary);
+    }
+  }
+}
+
+article {
+  font-size: 1.03rem;
+  line-height: 1.76;
+
+  & > h1,
+  & > h2,
+  & > h3 {
+    font-family: var(--headerFont);
+    color: var(--dark);
+    letter-spacing: -0.01em;
+  }
+
+  & > h1 {
+    font-size: 2.15rem;
+    line-height: 1.2;
+    margin-top: 2.25rem;
+    margin-bottom: 1rem;
+  }
+
+  & > h2 {
+    font-size: 1.5rem;
+    line-height: 1.28;
+    margin-top: 2.2rem;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  & > h3 {
+    font-size: 1.18rem;
+    margin-top: 1.6rem;
+    margin-bottom: 0.6rem;
+  }
+
+  & hr {
+    border: 0;
+    border-top: 1px solid var(--border-subtle);
+    margin: 2rem 0;
+  }
+
+  & blockquote {
+    border-left: 3px solid var(--secondary);
+    background-color: var(--surface);
+    padding: 0.85rem 1.2rem;
+    border-radius: 0 6px 6px 0;
+    font-style: italic;
+  }
+}
+
+.article-title {
+  font-family: var(--titleFont);
+  font-size: 2.35rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--dark);
+  margin: 1rem 0 0.5rem 0;
+}
+
+.content-meta {
+  font-family: var(--codeFont);
+  font-size: 0.78rem;
+  color: var(--gray);
+  letter-spacing: 0.02em;
+}
+
+a.internal.tag-link {
+  font-family: var(--codeFont);
+  font-size: 0.76rem;
+  font-weight: 500;
+  padding: 0.18rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface);
+  color: var(--secondary);
+
+  &:hover {
+    border-color: var(--border-strong);
+    background-color: var(--highlight);
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 3. Left & Right Sidebar Polish (Explorer, Search, Graph, TOC, Backlinks)
+// ----------------------------------------------------------------------------
+
+.search > .search-button {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  transition: border-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.explorer {
+  & button.desktop-explorer h2,
+  & .explorer-title {
+    font-family: var(--codeFont);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--gray);
+  }
+
+  & .folder-container div > a,
+  & .folder-container div > button,
+  & ul.explorer-ul li > a {
+    font-family: var(--bodyFont);
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+}
+
+.graph > h3,
+.toc > button.toc-header h3,
+.backlinks > h3 {
+  font-family: var(--codeFont);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--gray);
+}
+
+.graph > .graph-outer {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.toc {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+}
+
+// ----------------------------------------------------------------------------
+// 4. Portada (index.md) — Editorial Hero, Top Cards & Philosophy Sections
+// ----------------------------------------------------------------------------
+
+.ms-hero {
+  padding: 1.25rem 0 1.85rem 0;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--border-subtle);
+
+  & .ms-eyebrow {
+    font-family: var(--codeFont);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--secondary);
+    margin: 0 0 0.75rem 0;
+  }
+
+  & .ms-hero-title {
+    font-family: var(--titleFont);
+    font-size: clamp(2rem, 3.2vw, 2.85rem);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--dark);
+    margin: 0 0 1rem 0;
+    border: none;
+    padding: 0;
+  }
+
+  & .ms-hero-lead {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--darkgray);
+    max-width: 64ch;
+    margin: 0;
+  }
+}
+
+.ms-featured-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2.5rem 0;
+
+  @media all and ($mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ms-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1.2rem 1.3rem;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    background-color 0.2s ease;
+
+  &:hover {
+    border-color: var(--border-strong);
+    background-color: var(--surface-elevated);
+    transform: translateY(-2px);
+  }
+
+  & .ms-card-kicker {
+    font-family: var(--codeFont);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--secondary);
+    margin: 0 0 0.45rem 0;
+  }
+
+  & h3 {
+    font-family: var(--headerFont);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 0 0 0.45rem 0;
+  }
+
+  & p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--darkgray);
+    margin: 0 0 0.85rem 0;
+  }
+
+  & .ms-card-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    font-size: 0.84rem;
+    margin-top: auto;
+  }
+}
+
+.ms-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 2rem 0;
+
+  @media all and ($mobile) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ms-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 1.15rem 1.25rem;
+
+  & .ms-panel-label {
+    font-family: var(--codeFont);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gray);
+    margin: 0 0 0.65rem 0;
+  }
+
+  & ul,
+  & ol {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+
+  & li {
+    margin-bottom: 0.45rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+// ----------------------------------------------------------------------------
+// 5. RecentNotes Editorial Grid (Rendered on Portada via quartz.layout.ts)
+// ----------------------------------------------------------------------------
+
+.recent-notes {
+  margin-top: 2.5rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border-subtle);
+
+  & > h3 {
+    font-family: var(--headerFont);
+    font-size: 1.45rem;
+    color: var(--dark);
+    margin: 0 0 1.1rem 0;
+  }
+
+  & > ul.recent-ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+
+    @media all and ($mobile) {
+      grid-template-columns: 1fr;
+    }
+
+    & > li.recent-li {
+      margin: 0;
+      padding: 1rem 1.15rem;
+      background-color: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      transition: border-color 0.2s ease;
+
+      &:hover {
+        border-color: var(--border-strong);
+      }
+
+      & .section {
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      & .desc > h3 {
+        font-family: var(--headerFont);
+        font-size: 1.05rem;
+        line-height: 1.35;
+        margin: 0;
+      }
+
+      & .meta {
+        font-family: var(--codeFont);
+        font-size: 0.74rem;
+        color: var(--gray);
+        margin: 0;
+        opacity: 1;
+      }
+
+      & ul.tags {
+        margin-top: 0.25rem;
+      }
+    }
+  }
+}
+
+footer {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 1.25rem;
+  margin-top: 3rem;
+  font-size: 0.86rem;
+  color: var(--gray);
+}

@@ -6,6 +6,15 @@ export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
   afterBody: [
+    Component.ConditionalRender({
+      component: Component.RecentNotes({
+        title: "Publicaciones y notas recientes",
+        limit: 6,
+        showTags: true,
+        filter: (f) => f.slug !== "index",
+      }),
+      condition: (page) => page.fileData.slug === "index",
+    }),
     Component.Comments({
       provider: "giscus",
       options: {
@@ -19,8 +28,8 @@ export const sharedPageComponents: SharedLayout = {
         inputPosition: "bottom",
         lightTheme: "light",
         darkTheme: "dark",
-      }
-    })
+      },
+    }),
   ],
   footer: Component.Footer({
     links: {
@@ -36,9 +45,18 @@ export const defaultContentPageLayout: PageLayout = {
       component: Component.Breadcrumbs(),
       condition: (page) => page.fileData.slug !== "index",
     }),
-    Component.ArticleTitle(),
-    Component.ContentMeta(),
-    Component.TagList(),
+    Component.ConditionalRender({
+      component: Component.ArticleTitle(),
+      condition: (page) => page.fileData.slug !== "index",
+    }),
+    Component.ConditionalRender({
+      component: Component.ContentMeta(),
+      condition: (page) => page.fileData.slug !== "index",
+    }),
+    Component.ConditionalRender({
+      component: Component.TagList(),
+      condition: (page) => page.fileData.slug !== "index",
+    }),
   ],
   left: [
     Component.PageTitle(),
@@ -53,7 +71,11 @@ export const defaultContentPageLayout: PageLayout = {
         { Component: Component.ReaderMode() },
       ],
     }),
-    Component.Explorer(),
+    Component.Explorer({
+      title: "Archivo",
+      folderDefaultState: "collapsed",
+      folderClickBehavior: "link",
+    }),
   ],
   right: [
     Component.Graph(),
@@ -77,9 +99,13 @@ export const defaultListPageLayout: PageLayout = {
         { Component: Component.Darkmode() },
       ],
     }),
-    Component.Explorer(),
+    Component.Explorer({
+      title: "Archivo",
+      folderDefaultState: "collapsed",
+      folderClickBehavior: "link",
+    }),
   ],
-  right: [],
+  right: [Component.DesktopOnly(Component.Graph())],
 }
 
 
