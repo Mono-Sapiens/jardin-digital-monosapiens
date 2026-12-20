@@ -20,19 +20,43 @@
 }
 
 // ----------------------------------------------------------------------------
-// 1. Three-Column Editorial Layout & Proportions
+// 1. Three-Column Editorial Layout & Proportions (No Overflow / Clipping)
 // ----------------------------------------------------------------------------
 
+html,
+body {
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+}
+
 .page {
-  max-width: 1480px;
+  max-width: 1440px;
+  width: 100%;
+  box-sizing: border-box;
 
   & > #quartz-body {
+    width: 100%;
+    box-sizing: border-box;
+
     @media all and ($desktop) {
+      grid-template-columns: 290px minmax(0, 1fr) 290px;
       column-gap: 0;
     }
 
+    & .sidebar,
+    & .sidebar.left,
+    & .sidebar.right,
+    & .center,
+    & .page-header,
+    & footer {
+      min-width: 0;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
     & .sidebar {
-      padding: 2.5rem 1.5rem 2rem 1.5rem;
+      padding: 2.25rem 1.35rem 2rem 1.35rem;
     }
 
     & .sidebar.left {
@@ -47,16 +71,28 @@
       }
     }
 
+    & .center,
+    & footer {
+      min-width: 0;
+      width: 100%;
+    }
+
     & .center {
       @media all and ($desktop) {
-        padding: 0 2.75rem;
+        padding: 0 2.5rem;
+      }
+      @media all and ($tablet) {
+        padding: 0 1.25rem;
+      }
+      @media all and ($mobile) {
+        padding: 0 0.75rem;
       }
     }
   }
 }
 
 .page-header {
-  margin-top: 2.5rem;
+  margin-top: 2.25rem;
 
   @media all and ($mobile) {
     margin-top: 1.25rem;
@@ -69,7 +105,7 @@
 
 .page-title {
   font-family: var(--titleFont);
-  font-size: 1.65rem;
+  font-size: 1.55rem;
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.15;
@@ -220,6 +256,24 @@ a.internal.tag-link {
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
   padding: 0.85rem 1rem;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+
+  & ul.toc-content.overflow {
+    overflow-x: hidden;
+    overflow-y: auto;
+    max-width: 100%;
+
+    & li > a {
+      display: block;
+      overflow-wrap: break-word;
+      word-break: break-word;
+      line-height: 1.4;
+      padding: 0.12rem 0;
+    }
+  }
 }
 
 // ----------------------------------------------------------------------------
@@ -266,6 +320,7 @@ a.internal.tag-link {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
   margin: 1.5rem 0 2.5rem 0;
+  width: 100%;
 
   @media all and ($mobile) {
     grid-template-columns: 1fr;
@@ -276,6 +331,10 @@ a.internal.tag-link {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
   background-color: var(--surface);
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
@@ -318,9 +377,27 @@ a.internal.tag-link {
   & .ms-card-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
     font-size: 0.84rem;
     margin-top: auto;
+    min-width: 0;
+    max-width: 100%;
+
+    & > p {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.45rem;
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.45;
+    }
+
+    & a {
+      overflow-wrap: break-word;
+      word-break: break-word;
+    }
   }
 }
 
@@ -329,6 +406,7 @@ a.internal.tag-link {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
   margin: 1.25rem 0 2rem 0;
+  width: 100%;
 
   @media all and ($mobile) {
     grid-template-columns: 1fr;
@@ -336,6 +414,10 @@ a.internal.tag-link {
 }
 
 .ms-panel {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
   background-color: var(--surface);
   border: 1px solid var(--border-subtle);
   border-radius: 8px;

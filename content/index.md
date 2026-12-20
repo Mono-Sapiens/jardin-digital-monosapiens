@@ -9,7 +9,7 @@ modified: 2026-04-01T19:25:07
   <p class="ms-eyebrow">Monosapiens · Archivo de Filosofía</p>
   <h1 class="ms-hero-title">Laboratorio de ideas, lecturas y conexiones</h1>
   <p class="ms-hero-lead">
-    Este no es un blog ni una biblioteca. Es un laboratorio: un archivo vivo de notas sueltas, lecturas comentadas, biografías intelectuales y conceptos en construcción. Aquí convergen filosofía, historia de la ciencia y neurociencia. No busques respuestas definitivas: buscá chispazos.
+    Este no es un blog ni una biblioteca. Es un laboratorio: un archivo vivo de notas sueltas, lecturas comentadas, biografías intelectuales y conceptos en construcción. Aquí convergen filosofía, historia de la ciencia y neurociencia. No busques respuestas definitivas: busca chispazos.
   </p>
 </div>
 
@@ -21,8 +21,10 @@ modified: 2026-04-01T19:25:07
       <p>Perfiles filosóficos y contexto histórico de autores clave entre el Renacimiento y la Modernidad.</p>
     </div>
     <div class="ms-card-links">
-      [[Nicolás de Cusa]] · [[Giordano Bruno]] · [Ver carpeta →](./04%20-%20Biograf%C3%ADas/)
-    </div>
+
+[[Nicolás de Cusa]] · [[Giordano Bruno]] · [Ver carpeta →](./04---Biograf%C3%ADas/)
+
+</div>
   </div>
 
   <div class="ms-card">
@@ -32,8 +34,10 @@ modified: 2026-04-01T19:25:07
       <p>Nodos estructurales con definiciones e interpretaciones propias construidas a partir de las lecturas.</p>
     </div>
     <div class="ms-card-links">
-      [[Concepto - Empirismo|Empirismo]] · [[Concepto - Hermetismo|Hermetismo]] · [[Concepto - Substancia|Substancia]]
-    </div>
+
+[[Concepto - Empirismo|Empirismo]] · [[Concepto - Hermetismo|Hermetismo]] · [[Concepto - Substancia|Substancia]]
+
+</div>
   </div>
 
   <div class="ms-card">
@@ -43,8 +47,10 @@ modified: 2026-04-01T19:25:07
       <p>Mapas de contenido y rutas de estudio ordenadas para conectar problemas, autores y obras.</p>
     </div>
     <div class="ms-card-links">
-      [[000 - Filosofía para llegar Kant|Ruta hacia Kant]] · [[000 - Conceptos|Mapa de conceptos]]
-    </div>
+
+[[000 - Filosofía para llegar Kant|Ruta hacia Kant]] · [[000 - Conceptos|Mapa de conceptos]]
+
+</div>
   </div>
 
   <div class="ms-card">
@@ -54,8 +60,10 @@ modified: 2026-04-01T19:25:07
       <p>Anotaciones diarias de estudio, reseñas por capítulos y borradores en proceso de decantación.</p>
     </div>
     <div class="ms-card-links">
-      [Diario de estudio →](./00%20-%20Diario/) · [Archivo Inbox →](./02%20-%20Inbox/)
-    </div>
+
+[Diario de estudio →](./00---Diario/) · [Archivo Inbox →](./02---Inbox/)
+
+</div>
   </div>
 </div>
 
@@ -66,22 +74,22 @@ Rutas curadas para recorrer el jardín sin perderse entre notas sueltas:
 <div class="ms-two-col">
   <div class="ms-panel">
     <p class="ms-panel-label">Itinerario principal</p>
-    <ol>
-      <li>[[000 - Filosofía para llegar Kant|Mi plan de filosofía para llegar a Kant]]</li>
-      <li>[[001 - Locke, John- Compendio del Ensayo sobre el entendimiento humano|Locke: Compendio del Ensayo sobre el entendimiento humano]]</li>
-      <li>[[002 - Rousseau, Jean-Jacques - El contrato social|Rousseau: El contrato social]]</li>
-      <li>[[Hume, David - Investigación sobre el entendimiento humano - anotaciones|Hume: Investigación sobre el entendimiento humano]]</li>
-    </ol>
-  </div>
+
+1. [[000 - Filosofía para llegar Kant|Mi plan de filosofía para llegar a Kant]]
+2. [[001 - Locke, John- Compendio del Ensayo sobre el entendimiento humano|Locke: Compendio del Ensayo sobre el entendimiento humano]]
+3. [[002 - Rousseau, Jean-Jacques - El contrato social|Rousseau: El contrato social]]
+4. [[Hume, David - Investigación sobre el entendimiento humano - anotaciones|Hume: Investigación sobre el entendimiento humano]]
+
+</div>
   <div class="ms-panel">
     <p class="ms-panel-label">Cosmología y Renacimiento</p>
-    <ul>
-      <li>[[003 - Koyre, Alexandre - Del mundo cerrado al universo infinito|Koyré: Del mundo cerrado al universo infinito]]</li>
-      <li>[[004 - Yates, Frances - Giordano Bruno y la tradición hermética|Yates: Giordano Bruno y la tradición hermética]]</li>
-      <li>[[Nicolás de Cusa]] y la ruptura del cosmos antiguo</li>
-      <li>[[Concepto - Hermetismo|¿Qué es el hermetismo?]]</li>
-    </ul>
-  </div>
+
+- [[003 - Koyre, Alexandre - Del mundo cerrado al universo infinito|Koyré: Del mundo cerrado al universo infinito]]
+- [[004 - Yates, Frances - Giordano Bruno y la tradición hermética|Yates: Giordano Bruno y la tradición hermética]]
+- [[Nicolás de Cusa]] y la ruptura del cosmos antiguo
+- [[Concepto - Hermetismo|¿Qué es el hermetismo?]]
+
+</div>
 </div>
 
 ## Pensadores y conceptos clave
